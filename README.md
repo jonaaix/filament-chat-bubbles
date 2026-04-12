@@ -65,6 +65,19 @@ php artisan migrate
 php artisan filament:assets
 ```
 
+Add the package views to your panel's theme CSS so Tailwind picks up all utility classes:
+
+```css
+/* resources/css/filament/admin/theme.css */
+@source '../../../../vendor/aaix/filament-chat-bubbles/resources/views/**/*';
+```
+
+Then rebuild your theme:
+
+```bash
+npm run build
+```
+
 Optionally publish the configuration:
 
 ```bash
