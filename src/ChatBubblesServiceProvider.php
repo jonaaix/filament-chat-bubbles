@@ -24,19 +24,12 @@ class ChatBubblesServiceProvider extends PackageServiceProvider
     {
         $package->name(static::$name)
             ->hasConfigFile()
-            ->hasViews()
-            ->hasMigrations([
-                'create_fcb_conversations_table',
-                'create_fcb_participants_table',
-                'create_fcb_messages_table',
-                'create_fcb_reactions_table',
-                'add_group_fields_to_fcb_conversations_table',
-                'add_edit_delete_to_fcb_messages_table',
-            ]);
+            ->hasViews();
     }
 
     public function packageBooted(): void
     {
+        $this->loadMigrationsFrom(__DIR__ . '/../database/migrations');
         Livewire::component('chat-bubbles', ChatBubbles::class);
 
         FilamentAsset::register([
