@@ -8,7 +8,7 @@
         @include('filament-chat-bubbles::components.chat-header-info', ['avatarSize' => 28])
     </div>
     <div class="flex items-center gap-3 me-8">
-        <button x-show="$store.fcb.chatId" x-on:click="const cid = $store.fcb.chatId; $store.fcb.view = 'list'; $wire.popOutConversation(cid, fcbViewportMax(), fcbOpenChatIds()).then(() => { setTimeout(() => $dispatch('fcb-open-bubble', { id: cid }), 150) })" type="button" class="hidden md:inline-flex items-center gap-1 rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 transition">
+        <button x-show="$store.fcb.chatId && window.innerWidth >= 768" x-on:click="const cid = $store.fcb.chatId; $store.fcb.view = 'list'; $wire.popOutConversation(cid, fcbViewportMax(), fcbOpenChatIds()).then(() => { setTimeout(() => $dispatch('fcb-open-bubble', { id: cid }), 150) })" type="button" class="inline-flex items-center gap-1 rounded-lg bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600 transition">
             <x-filament::icon :icon="\Filament\Support\Icons\Heroicon::OutlinedArrowTopRightOnSquare" class="h-3.5 w-3.5" />
             {{ __('Pop out') }}
         </button>

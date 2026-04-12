@@ -2,6 +2,7 @@
 
 namespace Aaix\FilamentChatBubbles;
 
+use Aaix\FilamentChatBubbles\Filament\Pages\MessagesPage;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
 use Filament\Support\Facades\FilamentView;
@@ -22,7 +23,9 @@ class ChatBubblesPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        //
+        if (config('filament-chat-bubbles.features.messages_page', true)) {
+            $panel->pages([MessagesPage::class]);
+        }
     }
 
     public function boot(Panel $panel): void

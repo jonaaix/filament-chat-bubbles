@@ -249,7 +249,7 @@
 
     {{-- Floating Bubbles (desktop only, hidden on messages page) --}}
     @if(!empty($openBubbles) && config('filament-chat-bubbles.features.bubbles', true))
-        <div class="hidden md:block"
+        <div x-show="window.innerWidth >= 768"
             x-data="{ onMsgPage: false }"
             x-init="setInterval(() => onMsgPage = location.pathname.endsWith('/messages'), 500)"
             x-show="!onMsgPage"

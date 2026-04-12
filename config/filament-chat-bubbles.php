@@ -30,6 +30,7 @@ return [
         'typing_indicators' => true,
         'read_receipts' => true,
         'search' => true,
+        'messages_page' => true,
     ],
 
     // ----- Database -----
