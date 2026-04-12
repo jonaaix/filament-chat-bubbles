@@ -33,6 +33,7 @@ class ChatBubblesServiceProvider extends PackageServiceProvider
         Livewire::component('chat-bubbles', ChatBubbles::class);
 
         FilamentAsset::register([
+            Css::make('fcb-styles', __DIR__ . '/../resources/dist/chat-bubbles.css'),
             Js::make('fcb-emoji-picker', 'https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js')->module(),
         ], 'aaix/filament-chat-bubbles');
 

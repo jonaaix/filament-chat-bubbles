@@ -58,14 +58,20 @@ You can install the package via Composer:
 composer require aaix/filament-chat-bubbles
 ```
 
-Publish the configuration and run migrations:
+Run migrations and publish assets:
+
+```bash
+php artisan migrate
+php artisan filament:assets
+```
+
+Optionally publish the configuration:
 
 ```bash
 php artisan vendor:publish --tag=filament-chat-bubbles-config
-php artisan migrate
 ```
 
-Publish the notification sound:
+Optionally publish the notification sound:
 
 ```bash
 php artisan vendor:publish --tag=filament-chat-bubbles-assets
