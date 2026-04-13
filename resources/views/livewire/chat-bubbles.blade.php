@@ -249,10 +249,21 @@
 
     {{-- Floating Bubbles (desktop only, hidden on messages page) --}}
     @if(!empty($openBubbles) && config('filament-chat-bubbles.features.bubbles', true))
-        <div x-show="window.innerWidth >= 768"
-            x-data="{ onMsgPage: false }"
-            x-init="setInterval(() => onMsgPage = location.pathname.endsWith('/messages'), 500)"
-            x-show="!onMsgPage"
+        <div
+            x-data="{
+                isDesktop: window.innerWidth >= 768,
+                onMsgPage: location.pathname.endsWith('/messages'),
+                update() {
+                    this.isDesktop = window.innerWidth >= 768;
+                    this.onMsgPage = location.pathname.endsWith('/messages');
+                },
+            }"
+            x-init="
+                window.addEventListener('resize', update);
+                window.addEventListener('popstate', update);
+                document.addEventListener('livewire:navigated', update);
+            "
+            x-show="isDesktop && !onMsgPage"
         >
         @foreach($openBubbles as $idx => $convId)
             <div wire:key="bubble-{{ $convId }}" x-data x-show="!$store.fcb.dismissedBubbles[{{ $convId }}]">
