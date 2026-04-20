@@ -82,8 +82,49 @@
             </div>
 
             <div class="flex-1 overflow-y-auto slim-scrollbar">
+
                 {{-- Conversation List --}}
                 <div x-show="sidebarView === 'list'" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="p-2 space-y-0.5">
+                    
+                    {{-- Users Presence Bar --}}
+                    <div class="mb-3 -mx-1">
+                        <div class="flex gap-2 overflow-x-auto pb-1 px-1 slim-scrollbar">
+                            <template x-for="user in $store.fcb.users.slice().sort((a, b) => {
+                                const order = { online: 0, idle: 1, offline: 2 };
+                                return order[$store.fcb.presenceStatus(a.id)] - order[$store.fcb.presenceStatus(b.id)];
+                            })" :key="user.id">
+                                <button
+                                    x-on:click="$store.fcb.chatName = user.name; $store.fcb.chatAvatar = user.avatar; $store.fcb.chatInitials = user.initials; $store.fcb.chatId = null; $store.fcb.chatIsGroup = false; fcbApiPost('start-conversation', { user_id: user.id }).then(r => { if (r?.id) { $store.fcb.chatId = r.id; fcbLoad.messages(r.id); fcbLoad.conversations(); } })"
+                                    type="button"
+                                    class="flex flex-col items-center gap-1 shrink-0 w-14"
+                                    :title="user.name + ' — ' + $store.fcb.presenceStatus(user.id)"
+                                >
+                                    <span class="relative inline-flex shrink-0" style="width:40px;height:40px;">
+                                        <template x-if="user.avatar">
+                                            <img :src="user.avatar" :alt="user.name" class="rounded-full object-cover" style="width:40px;height:40px;" />
+                                        </template>
+                                        <template x-if="!user.avatar">
+                                            <span class="inline-flex items-center justify-center rounded-full bg-primary-100 text-primary-700 font-semibold dark:bg-primary-900 dark:text-primary-400" style="width:40px;height:40px;font-size:14px;" x-text="user.initials"></span>
+                                        </template>
+                                        <span
+                                            :class="{
+                                                'bg-green-500': $store.fcb.presenceStatus(user.id) === 'online',
+                                                'bg-amber-400': $store.fcb.presenceStatus(user.id) === 'idle',
+                                                'bg-gray-400': $store.fcb.presenceStatus(user.id) === 'offline',
+                                            }"
+                                            class="absolute -bottom-0.5 -right-0.5 block rounded-full ring-2 ring-white dark:ring-gray-900"
+                                            style="width:10px;height:10px;"
+                                        ></span>
+                                    </span>
+                                    <span class="text-[10px] text-gray-500 dark:text-gray-400 truncate w-full text-center" x-text="user.name.split(' ')[0]"></span>
+                                </button>
+                            </template>
+                            <div x-show="$store.fcb.users.length === 0" class="text-xs text-gray-400 px-2 py-2 w-full text-center">
+                                {{ __('No users') }}
+                            </div>
+                        </div>
+                    </div>
+                    
                     <div x-show="$store.fcb.totalUnread > 0" class="flex justify-end px-2 pb-1">
                         <button x-on:click="
                             const convIds = Object.keys($store.fcb.unread).filter(id => $store.fcb.unread[id] > 0);

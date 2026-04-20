@@ -5,7 +5,7 @@
             :icon="\Filament\Support\Icons\Heroicon::OutlinedChatBubbleLeftRight"
             icon-size="lg"
             :label="__('Messages')"
-            x-on:click="$dispatch('open-modal', { id: 'fcb-message-center' }); $dispatch('fcb-load-conversations'); fcbRegisterPush()"
+            x-on:click="$dispatch('open-modal', { id: 'fcb-message-center' }); $dispatch('fcb-load-conversations'); $dispatch('fcb-load-users'); fcbRegisterPush()"
         />
         <span
             x-show="$store.fcb.totalUnread > 0"
