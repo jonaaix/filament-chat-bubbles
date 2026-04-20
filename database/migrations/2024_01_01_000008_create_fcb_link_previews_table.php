@@ -12,7 +12,7 @@ return new class extends Migration
 
         Schema::create($prefix . 'link_previews', function (Blueprint $table) {
             $table->id();
-            $table->string('url', 2048);
+            $table->string('url', 768);
             $table->string('title')->nullable();
             $table->text('description')->nullable();
             $table->string('image_url', 2048)->nullable();

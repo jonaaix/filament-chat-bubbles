@@ -146,7 +146,7 @@ class ChatApiController
             $query = $scope($query);
         }
 
-        $users = $query->orderBy($orderBy, $orderDir)->limit(50)->get()
+        $users = $query->orderBy($orderBy, $orderDir)->get()
             ->map(function ($user) use ($nameAttr, $avatarAttr) {
                 $name = $user->$nameAttr ?? '';
                 return [

@@ -10,7 +10,7 @@
         <input type="text" x-model="$store.fcb.newQ" placeholder="{{ __('Search users...') }}"
             class="fi-input w-full rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm shadow-sm focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300" />
     </div>
-    <div class="space-y-0.5">
+    <div class="space-y-0.5 overflow-y-auto" style="max-height: calc(100vh - 180px);">
         <template x-for="user in $store.fcb.users.filter(u => !$store.fcb.newQ || u.name.toLowerCase().includes($store.fcb.newQ.toLowerCase()))" :key="user.id">
             <button
                 x-on:click="$store.fcb.chatName = user.name; $store.fcb.chatAvatar = user.avatar; $store.fcb.chatInitials = user.initials; $store.fcb.chatId = null; $store.fcb.view = 'chat'; $wire.startConversation(user.id).then(id => { if (id) { $store.fcb.chatId = id; fcbLoad.messages(id); } })"
